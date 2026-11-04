@@ -155,58 +155,49 @@ async function launchChromium() {
     ok('an empty seniority list blocks the next stage',
         !g.ok && /seniority list is empty/i.test(g.errors[0] || ''), g.errors[0]);
 
-    // The DLC uploads ONE FILE PER CADRE: Krishna, then NTR, then Eluru.
-    const CADRE_FILES = {
-        DC_KRISHNA: [
+    // The DLC uploads ONE FILE PER RANK: SI list, then PC list. All employees
+    // belong to the single Erstwhile Krishna District Cadre.
+    const RANK_FILES = {
+        CAT_SI: [
             { seniority_no: '1', name: 'A. Ramana', category_id: 'CAT_SI', gender: 'Male', cfms_id: 'C1001', mobile: '9000000001', date_of_birth: '01-02-1985', date_of_joining_category: '10-06-2012', social_category: 'BC-B', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'KRN Town PS', service_status: 'PRESENT' },
             { seniority_no: '2', name: 'B. Suresh', category_id: 'CAT_SI', gender: 'Male', cfms_id: 'C1002', mobile: '9000000002', date_of_birth: '05-03-1987', date_of_joining_category: '12-08-2013', social_category: 'SC', sc_group: 'SC_3', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'KRN Rural PS', service_status: 'DEPUTATION', deputation_unit: 'CID A.P.' },
             { seniority_no: '', name: 'D. Ramesh', category_id: 'CAT_SI', gender: 'Male', cfms_id: 'C1004', mobile: '9000000004', date_of_birth: '02-02-1988', date_of_joining_category: '04-04-2014', social_category: 'OC', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'Machilipatnam PS', service_status: 'PRESENT' },
-            { seniority_no: '1', name: 'F. Padma', category_id: 'CAT_PC', gender: 'Female', cfms_id: 'C2001', mobile: '9000002001', date_of_birth: '03-03-1995', date_of_joining_category: '05-05-2019', social_category: 'BC-B', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'Gudivada PS', service_status: 'PRESENT' },
-            { seniority_no: '3', name: 'H. Ravi', category_id: 'CAT_PC', gender: 'Male', cfms_id: 'C2003', mobile: '9000002003', date_of_birth: '09-09-1997', date_of_joining_category: '09-09-2021', social_category: 'BC-B', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'Avagudem PS', service_status: 'PROBATION' }
-        ],
-        DC_NTR: [
             { seniority_no: '3', name: 'C. Lakshmi', category_id: 'CAT_SI', gender: 'Female', cfms_id: 'C1003', mobile: '9000000003', date_of_birth: '11-09-1990', date_of_joining_category: '01-01-2016', social_category: 'SC', sc_group: 'SC_3', erstwhile_cadre: 'DC_NTR', present_local_cadre: 'DC_NTR', present_working_place: 'NTR PS', service_status: 'LEAVE' },
-            { seniority_no: '2', name: 'G. Anil', category_id: 'CAT_PC', gender: 'Male', cfms_id: 'C2002', mobile: '9000002002', date_of_birth: '06-06-1996', date_of_joining_category: '08-08-2020', social_category: 'SC', sc_group: 'SC_1', erstwhile_cadre: 'DC_NTR', present_local_cadre: 'DC_NTR', present_working_place: 'Vijayawada East PS', service_status: 'PRESENT' }
-        ],
-        DC_ELURU: [
             { seniority_no: '5', name: 'E. Rao', category_id: 'CAT_SI', gender: 'Male', cfms_id: 'C1005', mobile: '9000000005', date_of_birth: '07-07-1992', date_of_joining_category: '20-02-2018', social_category: 'ST', sc_group: 'ST', erstwhile_cadre: 'DC_ELURU', present_local_cadre: 'DC_ELURU', present_working_place: 'Eluru PS', service_status: 'SUSPENSION' }
+        ],
+        CAT_PC: [
+            { seniority_no: '1', name: 'F. Padma', category_id: 'CAT_PC', gender: 'Female', cfms_id: 'C2001', mobile: '9000002001', date_of_birth: '03-03-1995', date_of_joining_category: '05-05-2019', social_category: 'BC-B', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'Gudivada PS', service_status: 'PRESENT' },
+            { seniority_no: '3', name: 'H. Ravi', category_id: 'CAT_PC', gender: 'Male', cfms_id: 'C2003', mobile: '9000002003', date_of_birth: '09-09-1997', date_of_joining_category: '09-09-2021', social_category: 'BC-B', erstwhile_cadre: 'DC_KRISHNA', present_local_cadre: 'DC_KRISHNA', present_working_place: 'Avagudem PS', service_status: 'PROBATION' },
+            { seniority_no: '2', name: 'G. Anil', category_id: 'CAT_PC', gender: 'Male', cfms_id: 'C2002', mobile: '9000002002', date_of_birth: '06-06-1996', date_of_joining_category: '08-08-2020', social_category: 'SC', sc_group: 'SC_1', erstwhile_cadre: 'DC_NTR', present_local_cadre: 'DC_NTR', present_working_place: 'Vijayawada East PS', service_status: 'PRESENT' }
         ]
     };
 
-    const perCadre = await r((files) => {
+    const perRank = await r((files) => {
         const out = [];
-        ['DC_KRISHNA', 'DC_NTR', 'DC_ELURU'].forEach(cid => {
-            const n = poImportSeniorityRows(files[cid], true);
-            out.push({ cadre: cid, n, total: poState.fsl.length });
+        ['CAT_SI', 'CAT_PC'].forEach(cid => {
+            const n = poImportSeniorityRows(files[cid], true, cid);
+            out.push({ rank: cid, n, total: poState.fsl.length });
         });
         return out;
-    }, CADRE_FILES);
-    perCadre.forEach(x => ok('uploaded ' + x.cadre + ' (' + x.n + ' rows, ' + x.total + ' total)', x.n > 0));
+    }, RANK_FILES);
+    perRank.forEach(x => ok('uploaded ' + x.rank + ' (' + x.n + ' rows, ' + x.total + ' total)', x.n > 0));
 
-    // Re-uploading one cadre must replace only that cadre.
+    // Re-uploading one rank must replace only that rank's rows.
     const reupload = await r((files) => {
-        const before = poState.fsl.filter(f => f.erstwhile_cadre_id === 'DC_NTR').length;
-        const otherBefore = poState.fsl.length;
-        const n = poImportSeniorityRows(files.DC_KRISHNA, true);
+        const before = poState.fsl.filter(f => f.category_id === 'CAT_PC').length;
+        const n = poImportSeniorityRows(files.CAT_SI, true, 'CAT_SI');
         return {
-            n, before, afterKrishna: poState.fsl.filter(f => f.erstwhile_cadre_id === 'DC_KRISHNA').length,
-            afterNtr: poState.fsl.filter(f => f.erstwhile_cadre_id === 'DC_NTR').length,
-            total: poState.fsl.length, otherBefore
+            n, before, afterSi: poState.fsl.filter(f => f.category_id === 'CAT_SI').length,
+            afterPc: poState.fsl.filter(f => f.category_id === 'CAT_PC').length,
+            total: poState.fsl.length
         };
-    }, CADRE_FILES);
-    ok('re-uploading Krishna replaces only the Krishna rows',
-        reupload.afterKrishna === CADRE_FILES.DC_KRISHNA.length && reupload.afterNtr === reupload.before,
-        reupload.afterKrishna + ' Krishna / ' + reupload.afterNtr + ' NTR');
-    ok('the other two districts are untouched by a single-cadre upload',
-        reupload.total === CADRE_FILES.DC_KRISHNA.length + reupload.before + CADRE_FILES.DC_ELURU.length,
+    }, RANK_FILES);
+    ok('re-uploading a rank replaces only that rank\'s rows',
+        reupload.afterSi === RANK_FILES.CAT_SI.length && reupload.afterPc === reupload.before,
+        reupload.afterSi + ' SI / ' + reupload.afterPc + ' PC');
+    ok('the other rank is untouched by a single-rank upload',
+        reupload.total === RANK_FILES.CAT_SI.length + reupload.before,
         String(reupload.total));
-
-    const badCadre = await r(() => poImportSeniorityRows([{
-        seniority_no: '1', name: 'Stranger', category_id: 'CAT_SI', date_of_birth: '01-01-1990',
-        date_of_joining_category: '01-01-2015', social_category: 'OC',
-        erstwhile_cadre: 'Atlantis', present_local_cadre: 'Atlantis'
-    }], true));
-    ok('a file naming none of the three districts is refused', badCadre === 0, String(badCadre));
 
     const imported = await r(() => ({
         records: poState.fsl.map(d => ({ id: d.employee_id, sen: d.seniority_no, name: d.name, cat: d.category_id, status: d.service_status }))
