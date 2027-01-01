@@ -531,6 +531,35 @@ async function launchChromium() {
     });
     ok('no unstyled classes', coverage.missing.length === 0, coverage.missing.length ? coverage.missing.join(',') : `${coverage.usedCount} classes all styled`);
 
+    // Responsive workspace and keyboard navigation (mock API only).
+    console.log('\n[responsive workspace]');
+    for (const width of [1440, 768, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const id of ['dashboard', 'searchFilter']) {
+            await page.evaluate(id => showPage(id), id);
+            await page.waitForTimeout(350);
+            const layout = await page.evaluate(() => ({
+                width: document.documentElement.clientWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                current: document.querySelector('.nav-btn[aria-current="page"]')?.dataset.page,
+                nativeTiles: [...document.querySelectorAll('.district-tile')].every(el => el.tagName === 'BUTTON'),
+            }));
+            ok(id + ' fits viewport at ' + width, layout.scrollWidth <= layout.width + 1,
+                layout.scrollWidth + ' / ' + layout.width);
+            ok(id + ' current nav matches at ' + width, layout.current === id);
+            ok('native dashboard buttons at ' + width, layout.nativeTiles);
+        }
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => showPage('dashboard'));
+    await page.locator('.district-tile').first().focus();
+    await page.keyboard.press('Enter');
+    ok('keyboard opens district overview', await page.locator('#erstwhile').isVisible());
+    await page.locator('#erstwhile .sub-tile').first().focus();
+    await page.keyboard.press('Enter');
+    ok('keyboard opens rank drill-down', await page.locator('#ewRankSection').isVisible());
+
     // ── screenshots ─────────────────────────────────────────────────────
     console.log('\n[screenshots]');
     const shots = [

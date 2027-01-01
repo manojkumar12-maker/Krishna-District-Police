@@ -40,6 +40,11 @@ async function loadAllData() {
 function showPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(pageId).classList.add('active');
+    const navPage = ['searchFilter', 'auditLogs'].includes(pageId) ? pageId : 'dashboard';
+    document.querySelectorAll('.nav-btn[data-page]').forEach(btn => {
+        if (btn.dataset.page === navPage) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+    });
     if (pageId === 'deputation') {
         renderDepTiles();
         updateDepConsolidated();

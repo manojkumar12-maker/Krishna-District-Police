@@ -34,7 +34,35 @@ function hideLoading() {
 // Initialize app when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     // Attach event listeners
-    document.getElementById('loginBtn').addEventListener('click', handleAuth);
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        if (!document.getElementById('loginBtn').disabled) handleAuth();
+    });
+
+    const tileSelector = 'div.sub-tile[onclick], div.rank-tile[onclick], div.dep-child-tile[onclick]';
+    const main = document.getElementById('mainContainer');
+    function makeTilesAccessible(root) {
+        const tiles = [...root.querySelectorAll(tileSelector)];
+        if (root.matches(tileSelector)) tiles.unshift(root);
+        for (const tile of tiles) {
+            tile.setAttribute('role', 'button');
+            tile.tabIndex = 0;
+        }
+    }
+    makeTilesAccessible(main);
+    new MutationObserver(records => {
+        for (const record of records) {
+            for (const node of record.addedNodes) {
+                if (node.nodeType === 1) makeTilesAccessible(node);
+            }
+        }
+    }).observe(main, { childList: true, subtree: true });
+    main.addEventListener('keydown', event => {
+        if (event.target.matches(tileSelector) && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            event.target.click();
+        }
+    });
 
     // Calculated fields for personnel modal
     const dobInput = document.getElementById('dateOfBirth');

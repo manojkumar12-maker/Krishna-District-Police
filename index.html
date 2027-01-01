@@ -9,105 +9,117 @@
 <body>
     <!-- Login Screen -->
     <div class="login-overlay" id="loginScreen">
-        <div class="login-box">
-            <h2 id="loginTitle">Login</h2>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="loginEmail" placeholder="Enter email">
+        <div class="login-shell">
+            <div class="login-brand">
+                <div class="brand-rule"></div>
+                <h1>Krishna District Police</h1>
+                <p>Personnel &amp; establishment management</p>
             </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="loginPassword" placeholder="Enter password">
-            </div>
-            <button class="login-btn" id="loginBtn">Login</button>
-            <div class="login-error" id="loginError"></div>
+            <form class="login-box" id="loginForm" autocomplete="on">
+                <h2 id="loginTitle">Sign in</h2>
+                <p class="login-intro">Use your authorised account to access personnel records.</p>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" autocomplete="username" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter password">
+                </div>
+                <button class="login-btn" id="loginBtn" type="submit">Login</button>
+                <div class="login-error" id="loginError" role="alert"></div>
+            </form>
         </div>
     </div>
 
     <!-- Main Header -->
     <header class="header" id="mainHeader">
-        <h1>Krishna District Police <span class="badge" id="userRoleBadge">Admin</span></h1>
-        <div class="header-actions" id="adminActions">
-            <span class="user-email" id="userEmail"></span>
+        <div class="header-brand">
+            <h1>Krishna District Police</h1>
+            <span>Personnel &amp; establishment management</span>
+        </div>
+        <div class="header-actions">
             <span class="record-count" id="dataCount">0 records</span>
-            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelUpload(this)">
-            <button class="btn btn-secondary" onclick="document.getElementById('excelFileInput').click()">📥 Import Excel/CSV</button>
-            <button class="btn btn-secondary" onclick="downloadPersonnelTemplate()" style="text-decoration:none;">📋 Download Template</button>
-            <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
-            <button class="btn btn-secondary" onclick="exportAllPDF()">Export PDF</button>
-            <button class="btn btn-danger" onclick="clearAllData()">Clear All</button>
+            <span class="user-email" id="userEmail"></span>
+            <span class="badge" id="userRoleBadge">Admin</span>
             <button class="btn btn-secondary" onclick="handleLogout()">Logout</button>
         </div>
     </header>
 
     <!-- Main Container -->
-    <div class="container" id="mainContainer">
-        <div class="nav-buttons">
-            <button class="nav-btn" onclick="showPage('dashboard')">Home</button>
+    <main class="container" id="mainContainer">
+        <nav class="nav-buttons" aria-label="Workspace">
+            <button class="nav-btn" data-page="dashboard" aria-current="page" onclick="showPage('dashboard')">Dashboard</button>
+            <button class="nav-btn" data-page="searchFilter" onclick="showPage('searchFilter')">Search &amp; Filter</button>
+            <button class="nav-btn" data-page="auditLogs" onclick="showPage('auditLogs');loadAuditLogs()">Audit Logs</button>
             <button class="nav-btn" onclick="openAddModal()">+ Add Personnel</button>
-            <button class="nav-btn" onclick="showPage('searchFilter')">🔍 Search & Filter</button>
-            <button class="nav-btn" onclick="showPage('auditLogs');loadAuditLogs()">Audit Logs</button>
+        </nav>
+        <div class="workspace-tools" id="adminActions" role="group" aria-label="Record tools">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelUpload(this)">
+            <button class="btn btn-secondary" onclick="document.getElementById('excelFileInput').click()">Import Excel/CSV</button>
+            <button class="btn btn-secondary" onclick="downloadPersonnelTemplate()">Download Template</button>
+            <button class="btn btn-secondary" onclick="exportCSV()">Export CSV</button>
+            <button class="btn btn-secondary" onclick="exportAllPDF()">Export PDF</button>
+            <button class="btn btn-danger" onclick="clearAllData()">Clear All</button>
         </div>
 
         <!-- Dashboard Page -->
         <div id="dashboard" class="page active">
-            <div class="card">
-                <h2>Dashboard</h2>
+            <div class="card dashboard-card">
+                <div class="dashboard-heading">
+                    <h2>Personnel dashboard</h2>
+                    <p>District strength, deputation and establishment services</p>
+                </div>
+                <h3 class="section-heading">District strength</h3>
                 <div class="district-tiles">
-                    <div class="district-tile tone-brand" onclick="showPage('erstwhile')">
-                        <h3>Erstwhile Krishna District</h3>
-                        <div class="tile-count" id="erstwhileCount">0</div>
-                        <div class="tile-label">Personnel Records</div>
-                    </div>
-                    <div class="district-tile tone-green" onclick="showPage('krishnaNew')">
-                        <h3>Krishna District (New)</h3>
-                        <div class="tile-count" id="krishnaNewCount">0</div>
-                        <div class="tile-label">Personnel Records</div>
-                    </div>
-                    <div class="district-tile tone-amber" onclick="showPage('deputation')">
-                        <h3>Deputation</h3>
-                        <div class="tile-count" id="deputationCount">0</div>
-                        <div class="tile-label">Personnel on Deputation</div>
-                    </div>
+                    <button type="button" class="district-tile tone-brand" onclick="showPage('erstwhile')">
+                        <span class="tile-title">Erstwhile Krishna District</span>
+                        <span class="tile-count" id="erstwhileCount">0</span>
+                        <span class="tile-label">Personnel records</span>
+                    </button>
+                    <button type="button" class="district-tile tone-green" onclick="showPage('krishnaNew')">
+                        <span class="tile-title">Krishna District (New)</span>
+                        <span class="tile-count" id="krishnaNewCount">0</span>
+                        <span class="tile-label">Personnel records</span>
+                    </button>
+                    <button type="button" class="district-tile tone-amber" onclick="showPage('deputation')">
+                        <span class="tile-title">Deputation</span>
+                        <span class="tile-count" id="deputationCount">0</span>
+                        <span class="tile-label">Personnel on deputation</span>
+                    </button>
                 </div>
-                <div style="margin-top: 20px;">
-                    <h3 style="color: var(--primary); margin-bottom: 15px;">Other Services</h3>
-                    <div class="district-tiles" style="grid-template-columns: repeat(3, 1fr);">
-                        <div class="district-tile tone-violet" onclick="showPage('promotions')">
-                            <h3>Promotions</h3>
-                            <div class="tile-count" id="promotionsCount">0</div>
-                            <div class="tile-label">Upcoming Promotions</div>
-                        </div>
-                        <div class="district-tile tone-teal" onclick="showPage('probations')">
-                            <h3>Probations</h3>
-                            <div class="tile-count" id="probationsCount">0</div>
-                            <div class="tile-label">Probation Periods</div>
-                        </div>
-                        <div class="district-tile tone-red" onclick="showPage('increments')">
-                            <h3>Increments</h3>
-                            <div class="tile-count" id="incrementsCount">0</div>
-                            <div class="tile-label">Annual Increments</div>
-                        </div>
-                    </div>
-                </div>
-                <div style="margin-top: 20px;">
-                    <div class="district-tiles" style="grid-template-columns: repeat(3, 1fr);">
-                        <div class="district-tile tone-amber" onclick="showPage('conversions')">
-                            <h3>Conversions</h3>
-                            <div class="tile-count" id="conversionsCount">0</div>
-                            <div class="tile-label">Pending Conversions</div>
-                        </div>
-                        <div class="district-tile tone-sky" onclick="showPage('districtTransfers')">
-                            <h3>District Transfers</h3>
-                            <div class="tile-count" id="districtTransfersCount">0</div>
-                            <div class="tile-label">Transfer Requests</div>
-                        </div>
-                        <div class="district-tile tone-green" onclick="showPage('presidentialOrder')">
-                            <h3>Presidential Order-2025</h3>
-                            <div class="tile-count" id="presidentialOrderCount">0</div>
-                            <div class="tile-label">Orders & Circulars</div>
-                        </div>
-                    </div>
+                <h3 class="section-heading services-heading">Establishment services</h3>
+                <div class="district-tiles service-tiles">
+                    <button type="button" class="district-tile tone-violet" onclick="showPage('promotions')">
+                        <span class="tile-title">Promotions</span>
+                        <span class="tile-count" id="promotionsCount" hidden>0</span>
+                        <span class="tile-label">Coming soon</span>
+                    </button>
+                    <button type="button" class="district-tile tone-teal" onclick="showPage('probations')">
+                        <span class="tile-title">Probations</span>
+                        <span class="tile-count" id="probationsCount" hidden>0</span>
+                        <span class="tile-label">Coming soon</span>
+                    </button>
+                    <button type="button" class="district-tile tone-red" onclick="showPage('increments')">
+                        <span class="tile-title">Increments</span>
+                        <span class="tile-count" id="incrementsCount" hidden>0</span>
+                        <span class="tile-label">Coming soon</span>
+                    </button>
+                    <button type="button" class="district-tile tone-amber" onclick="showPage('conversions')">
+                        <span class="tile-title">Conversions</span>
+                        <span class="tile-count" id="conversionsCount" hidden>0</span>
+                        <span class="tile-label">Coming soon</span>
+                    </button>
+                    <button type="button" class="district-tile tone-sky" onclick="showPage('districtTransfers')">
+                        <span class="tile-title">District Transfers</span>
+                        <span class="tile-count" id="districtTransfersCount" hidden>0</span>
+                        <span class="tile-label">Coming soon</span>
+                    </button>
+                    <button type="button" class="district-tile tone-green" onclick="showPage('presidentialOrder')">
+                        <span class="tile-title">Presidential Order-2025</span>
+                        <span class="tile-count" id="presidentialOrderCount" hidden>0</span>
+                        <span class="tile-label">Open allocation workflow</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -216,14 +228,16 @@
                 </div>
                 <div class="detail-section" id="ewPersonnelSection">
                     <div class="search-box" style="margin-bottom: 15px;">
-                        <input type="text" id="ewSearchInput" class="search-input" placeholder="Search by name, genl.no, or present working..." oninput="filterEWPersonnel()">
+                        <input type="text" id="ewSearchInput" aria-label="Search erstwhile personnel" class="search-input" placeholder="Search by name, genl.no, or present working..." oninput="filterEWPersonnel()">
                     </div>
-                    <table id="ewPersonnelTable" style="display:none;">
-                        <thead>
-                            <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Present Working</th><th>Status</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="ewPersonnelBody"></tbody>
-                    </table>
+                    <div class="table-scroll" role="region" aria-label="Erstwhile personnel records" tabindex="0">
+                        <table id="ewPersonnelTable" style="display:none;">
+                            <thead>
+                                <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Present Working</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="ewPersonnelBody"></tbody>
+                        </table>
+                    </div>
                     <div id="ewPersonnelEmpty" class="empty-state">No personnel found for this rank.</div>
                 </div>
             </div>
@@ -258,7 +272,7 @@
                 <div id="knPSLink" class="ps-link" style="display:none;">
                     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                         <div class="sub-tile" onclick="showPSPage()" style="max-width:280px;">Police Station Data</div>
-                        <div class="sub-tile" onclick="showStationSanctionsPage()" style="max-width:280px;background:linear-gradient(135deg,#1565c0,#0d47a1);">Manage Station Sanctions</div>
+                        <div class="sub-tile" onclick="showStationSanctionsPage()" style="max-width:280px;">Manage Station Sanctions</div>
                     </div>
                 </div>
                 <div class="detail-section" id="knStrengthSection">
@@ -288,14 +302,16 @@
                 </div>
                 <div class="detail-section" id="knPersonnelSection">
                     <div class="search-box" style="margin-bottom: 15px;">
-                        <input type="text" id="knSearchInput" class="search-input" placeholder="Search by name, genl.no, or present working..." oninput="filterKNPersonnel()">
+                        <input type="text" id="knSearchInput" aria-label="Search Krishna personnel" class="search-input" placeholder="Search by name, genl.no, or present working..." oninput="filterKNPersonnel()">
                     </div>
-                    <table id="knPersonnelTable" style="display:none;">
-                        <thead>
-                            <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Present Working</th><th>Status</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="knPersonnelBody"></tbody>
-                    </table>
+                    <div class="table-scroll" role="region" aria-label="Krishna personnel records" tabindex="0">
+                        <table id="knPersonnelTable" style="display:none;">
+                            <thead>
+                                <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Present Working</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="knPersonnelBody"></tbody>
+                        </table>
+                    </div>
                     <div id="knPersonnelEmpty" class="empty-state">No personnel found for this rank.</div>
                 </div>
             </div>
@@ -339,14 +355,16 @@
                         <button class="back-btn" onclick="document.getElementById('psPersonnelSection').classList.remove('visible')">Back to Abstract</button>
                     </div>
                     <div class="search-box" style="margin-bottom: 15px;">
-                        <input type="text" id="psSearchInput" class="search-input" placeholder="Search by name, genl.no, rank, or present working..." oninput="filterPSPersonnel()">
+                        <input type="text" id="psSearchInput" aria-label="Search station personnel" class="search-input" placeholder="Search by name, genl.no, rank, or present working..." oninput="filterPSPersonnel()">
                     </div>
-                    <table id="psPersonnelTable" style="display:none;">
-                        <thead>
-                            <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Present Working</th><th>Status</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="psPersonnelBody"></tbody>
-                    </table>
+                    <div class="table-scroll" role="region" aria-label="Station personnel records" tabindex="0">
+                        <table id="psPersonnelTable" style="display:none;">
+                            <thead>
+                                <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Present Working</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="psPersonnelBody"></tbody>
+                        </table>
+                    </div>
                     <div id="psPersonnelEmpty" class="empty-state">No personnel found.</div>
                 </div>
             </div>
@@ -361,7 +379,7 @@
                 <div class="detail-section visible" id="ssLocationSection">
                     <h3 style="color:var(--primary);margin-bottom:15px;">Select Location</h3>
                     <div class="search-box" style="margin-bottom:15px;">
-                        <input type="text" id="ssLocationSearch" class="search-input" placeholder="Search by station or unit name..." oninput="filterSSLocations()">
+                        <input type="text" id="ssLocationSearch" aria-label="Search station or unit" class="search-input" placeholder="Search by station or unit name..." oninput="filterSSLocations()">
                     </div>
                     <div class="sub-tiles dep-grid" id="ssLocationTiles"></div>
                 </div>
@@ -405,23 +423,25 @@
             <div class="card">
                 <h2>Search & Filter Personnel</h2>
                 <div class="filter-bar">
-                    <input type="text" id="globalSearch" class="search-input" placeholder="Search by name, rank, genl.no, station, phone..." oninput="applySearchFilter()">
+                    <input type="text" id="globalSearch" aria-label="Search personnel" class="search-input" placeholder="Search by name, rank, genl.no, station, phone..." oninput="applySearchFilter()">
                     <div class="filter-row">
-                        <select id="filterRank" onchange="applySearchFilter()"><option value="">All Ranks</option></select>
-                        <select id="filterDistrict" onchange="applySearchFilter()"><option value="">All Districts</option><option value="ERSTWHILE">Erstwhile Krishna</option><option value="NEW">Krishna Dist. (New)</option></select>
-                        <select id="filterType" onchange="applySearchFilter()"><option value="">All Types</option><option value="CIVIL">Civil</option><option value="AR">AR</option><option value="MINISTERIAL">Ministerial Staff</option><option value="CLASS_IV">Class-IV Employees</option></select>
-                        <select id="filterStatus" onchange="applySearchFilter()"><option value="">All Status</option><option value="Present">Present</option><option value="Deserter">Deserter</option></select>
-                        <select id="filterGender" onchange="applySearchFilter()"><option value="">All Genders</option><option value="Male">Male</option><option value="Female">Female</option></select>
-                        <select id="filterDeployment" onchange="applySearchFilter()"><option value="">Deployment</option><option value="false">Not on Deputation</option><option value="true">On Deputation</option></select>
+                        <select id="filterRank" aria-label="Filter by rank" onchange="applySearchFilter()"><option value="">All Ranks</option></select>
+                        <select id="filterDistrict" aria-label="Filter by district" onchange="applySearchFilter()"><option value="">All Districts</option><option value="ERSTWHILE">Erstwhile Krishna</option><option value="NEW">Krishna Dist. (New)</option></select>
+                        <select id="filterType" aria-label="Filter by personnel type" onchange="applySearchFilter()"><option value="">All Types</option><option value="CIVIL">Civil</option><option value="AR">AR</option><option value="MINISTERIAL">Ministerial Staff</option><option value="CLASS_IV">Class-IV Employees</option></select>
+                        <select id="filterStatus" aria-label="Filter by status" onchange="applySearchFilter()"><option value="">All Status</option><option value="Present">Present</option><option value="Deserter">Deserter</option></select>
+                        <select id="filterGender" aria-label="Filter by gender" onchange="applySearchFilter()"><option value="">All Genders</option><option value="Male">Male</option><option value="Female">Female</option></select>
+                        <select id="filterDeployment" aria-label="Filter by deployment" onchange="applySearchFilter()"><option value="">Deployment</option><option value="false">Not on Deputation</option><option value="true">On Deputation</option></select>
                     </div>
                 </div>
                 <div class="result-info" id="filterResultInfo"></div>
-                <table id="searchFilterTable" style="display:none;">
-                    <thead>
-                        <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Type</th><th>District</th><th>Station</th><th>Status</th><th>Actions</th></tr>
-                    </thead>
-                    <tbody id="searchFilterBody"></tbody>
-                </table>
+                <div class="table-scroll" role="region" aria-label="Search results" tabindex="0">
+                    <table id="searchFilterTable" style="display:none;">
+                        <thead>
+                            <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Type</th><th>District</th><th>Station</th><th>Status</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="searchFilterBody"></tbody>
+                    </table>
+                </div>
                 <div id="searchFilterEmpty" class="empty-state">No personnel found matching your criteria.</div>
             </div>
         </div>
@@ -433,54 +453,58 @@
                 <h2>Audit Logs</h2>
                 <div class="filter-bar">
                     <div class="filter-row">
-                        <select id="auditActionFilter" onchange="loadAuditLogs()"><option value="">All Actions</option><option value="CREATE">Create</option><option value="UPDATE">Update</option><option value="DELETE">Delete</option><option value="IMPORT">Import</option><option value="CLEAR_ALL">Clear All</option></select>
-                        <input type="text" id="auditUserFilter" class="search-input" placeholder="Filter by user email..." oninput="loadAuditLogs()">
+                        <select id="auditActionFilter" aria-label="Filter by audit action" onchange="loadAuditLogs()"><option value="">All Actions</option><option value="CREATE">Create</option><option value="UPDATE">Update</option><option value="DELETE">Delete</option><option value="IMPORT">Import</option><option value="CLEAR_ALL">Clear All</option></select>
+                        <input type="text" id="auditUserFilter" aria-label="Filter by user email" class="search-input" placeholder="Filter by user email..." oninput="loadAuditLogs()">
                     </div>
                 </div>
-                <table id="auditLogTable" style="display:none;">
-                    <thead>
-                        <tr><th>Date/Time</th><th>Action</th><th>Performed By</th><th>Target</th><th>Details</th></tr>
-                    </thead>
-                    <tbody id="auditLogBody"></tbody>
-                </table>
+                <div class="table-scroll" role="region" aria-label="Audit records" tabindex="0">
+                    <table id="auditLogTable" style="display:none;">
+                        <thead>
+                            <tr><th>Date/Time</th><th>Action</th><th>Performed By</th><th>Target</th><th>Details</th></tr>
+                        </thead>
+                        <tbody id="auditLogBody"></tbody>
+                    </table>
+                </div>
                 <div id="auditLogEmpty" class="empty-state">No audit logs found.</div>
             </div>
         </div>
+    </main>
+
     <div class="modal-overlay" id="personnelModal">
         <div class="modal">
             <div class="modal-header">
                 <h3 id="modalTitle">Add Personnel</h3>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <button class="modal-close" aria-label="Close personnel form" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="personnelId">
                 <div class="form-grid">
-                    <div class="form-group"><label>Name *</label><input type="text" id="name" required></div>
-                    <div class="form-group"><label>Rank *</label><select id="rank" required><option value="">Select</option></select></div>
-                    <div class="form-group"><label>Genl.No. *</label><input type="text" id="genlNo" required></div>
-                    <div class="form-group"><label>Type *</label><select id="personnelType" onchange="updateRankOptions()"><option value="CIVIL">Civil</option><option value="AR">AR</option><option value="MINISTERIAL">Ministerial Staff</option><option value="CLASS_IV">Class-IV Employees</option></select></div>
-                    <div class="form-group"><label>District *</label><select id="district" onchange="updateRankOptions()"><option value="ERSTWHILE">Erstwhile Krishna District</option><option value="NEW">Krishna District (New)</option><option value="DEPUTATION">Deputation</option></select></div>
-                    <div class="form-group"><label>Present District</label><select id="presentDistrict"><option value="">Select</option><option value="KRISHNA">KRISHNA</option><option value="NTR">NTR</option><option value="ELURU">ELURU</option></select></div>
-                    <div class="form-group"><label>Gender</label><select id="gender"><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
-                    <div class="form-group"><label>Previous Station</label><textarea id="previousStation" rows="2" placeholder="Enter previous stations, one per line"></textarea></div>
-                    <div class="form-group"><label>Status</label><select id="status"><option value="Present">Present</option><option value="Deserter">Deserter</option></select></div>
-                    <div class="form-group"><label>Date of Birth</label><input type="date" id="dateOfBirth"></div>
-                    <div class="form-group"><label>Caste</label><input type="text" id="caste"></div>
-                    <div class="form-group"><label>Education Qualification</label><input type="text" id="education"></div>
-                    <div class="form-group" id="promotionGroup"><label>Date of Promotion</label><input type="date" id="dateOfPromotion"></div>
-                    <div class="form-group"><label>Native Place</label><input type="text" id="nativePlace"></div>
-                    <div class="form-group"><label>Date of Appointment</label><input type="date" id="dateOfAppointment"></div>
-                    <div class="form-group"><label>Date of Retirement</label><input type="text" id="dateOfRetirement" readonly placeholder="Auto-calculated from DOB"></div>
-                    <div class="form-group" id="presentWorkingGroup"><label>Present Working</label><input type="text" id="presentWorking"></div>
-                    <div class="form-group"><label>Date of Joining of Present Working</label><input type="date" id="dateOfJoiningPresent"></div>
-                    <div class="form-group"><label>5 Years Completed</label><input type="text" id="fiveYearsCompleted" readonly placeholder="Auto-calculated"></div>
-                    <div class="form-group"><label>Attachments</label><input type="text" id="attachments" placeholder="Enter attachment references"></div>
-                    <div class="form-group"><label>Previous Deputations</label><textarea id="previousDeputations" rows="2" placeholder="Enter previous deputation details"></textarea></div>
-                    <div class="form-group"><label>On Deputation</label><select id="isOnDeputation" onchange="toggleDeploymentFields()"><option value="false">No</option><option value="true">Yes</option></select></div>
-                    <div class="form-group" id="deploymentUnitGroup"><label>Deployment Unit</label><select id="deploymentUnit"><option value="">Select Unit</option><option>GRP., Vijayawada</option><option>Intelligence Dept, VJA.</option><option>I.S.W.</option><option>I.S.W. (CMSG)</option><option>R.I.O., SPL. Intelligence Cell</option><option>C.I.D. A.P., Mangalagiri</option><option>EOW-II, Mangalagiri</option><option>Vigilance and Enforcement</option><option>A.P., Transco</option><option>A.P., Genco</option><option>A.C.B., Vijayawada</option><option>CBI. Visakhapatnam</option><option>Grey Hounds</option><option>Octopus</option><option>APPA., Hyderabad</option><option>Police Computer Service</option><option>Drugs Control Administration</option><option>Eagle</option><option>CSPS, Visakhapatnam</option></select></div>
-                    <div class="form-group" id="deploymentDateGroup"><label>Date of Deployment</label><input type="date" id="dateOfDeployment"></div>
-                    <div class="form-group"><label>Punishments</label><textarea id="punishments" rows="2" placeholder="Enter any punishments"></textarea></div>
-                    <div class="form-group"><label>Phone Number</label><input type="tel" id="phoneNumber"></div>
+                    <div class="form-group"><label for="name">Name *</label><input type="text" id="name" required></div>
+                    <div class="form-group"><label for="rank">Rank *</label><select id="rank" required><option value="">Select</option></select></div>
+                    <div class="form-group"><label for="genlNo">Genl.No. *</label><input type="text" id="genlNo" required></div>
+                    <div class="form-group"><label for="personnelType">Type *</label><select id="personnelType" onchange="updateRankOptions()"><option value="CIVIL">Civil</option><option value="AR">AR</option><option value="MINISTERIAL">Ministerial Staff</option><option value="CLASS_IV">Class-IV Employees</option></select></div>
+                    <div class="form-group"><label for="district">District *</label><select id="district" onchange="updateRankOptions()"><option value="ERSTWHILE">Erstwhile Krishna District</option><option value="NEW">Krishna District (New)</option><option value="DEPUTATION">Deputation</option></select></div>
+                    <div class="form-group"><label for="presentDistrict">Present District</label><select id="presentDistrict"><option value="">Select</option><option value="KRISHNA">KRISHNA</option><option value="NTR">NTR</option><option value="ELURU">ELURU</option></select></div>
+                    <div class="form-group"><label for="gender">Gender</label><select id="gender"><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+                    <div class="form-group"><label for="previousStation">Previous Station</label><textarea id="previousStation" rows="2" placeholder="Enter previous stations, one per line"></textarea></div>
+                    <div class="form-group"><label for="status">Status</label><select id="status"><option value="Present">Present</option><option value="Deserter">Deserter</option></select></div>
+                    <div class="form-group"><label for="dateOfBirth">Date of Birth</label><input type="date" id="dateOfBirth"></div>
+                    <div class="form-group"><label for="caste">Caste</label><input type="text" id="caste"></div>
+                    <div class="form-group"><label for="education">Education Qualification</label><input type="text" id="education"></div>
+                    <div class="form-group" id="promotionGroup"><label for="dateOfPromotion">Date of Promotion</label><input type="date" id="dateOfPromotion"></div>
+                    <div class="form-group"><label for="nativePlace">Native Place</label><input type="text" id="nativePlace"></div>
+                    <div class="form-group"><label for="dateOfAppointment">Date of Appointment</label><input type="date" id="dateOfAppointment"></div>
+                    <div class="form-group"><label for="dateOfRetirement">Date of Retirement</label><input type="text" id="dateOfRetirement" readonly placeholder="Auto-calculated from DOB"></div>
+                    <div class="form-group" id="presentWorkingGroup"><label for="presentWorking">Present Working</label><input type="text" id="presentWorking"></div>
+                    <div class="form-group"><label for="dateOfJoiningPresent">Date of Joining of Present Working</label><input type="date" id="dateOfJoiningPresent"></div>
+                    <div class="form-group"><label for="fiveYearsCompleted">5 Years Completed</label><input type="text" id="fiveYearsCompleted" readonly placeholder="Auto-calculated"></div>
+                    <div class="form-group"><label for="attachments">Attachments</label><input type="text" id="attachments" placeholder="Enter attachment references"></div>
+                    <div class="form-group"><label for="previousDeputations">Previous Deputations</label><textarea id="previousDeputations" rows="2" placeholder="Enter previous deputation details"></textarea></div>
+                    <div class="form-group"><label for="isOnDeputation">On Deputation</label><select id="isOnDeputation" onchange="toggleDeploymentFields()"><option value="false">No</option><option value="true">Yes</option></select></div>
+                    <div class="form-group" id="deploymentUnitGroup"><label for="deploymentUnit">Deployment Unit</label><select id="deploymentUnit"><option value="">Select Unit</option><option>GRP., Vijayawada</option><option>Intelligence Dept, VJA.</option><option>I.S.W.</option><option>I.S.W. (CMSG)</option><option>R.I.O., SPL. Intelligence Cell</option><option>C.I.D. A.P., Mangalagiri</option><option>EOW-II, Mangalagiri</option><option>Vigilance and Enforcement</option><option>A.P., Transco</option><option>A.P., Genco</option><option>A.C.B., Vijayawada</option><option>CBI. Visakhapatnam</option><option>Grey Hounds</option><option>Octopus</option><option>APPA., Hyderabad</option><option>Police Computer Service</option><option>Drugs Control Administration</option><option>Eagle</option><option>CSPS, Visakhapatnam</option></select></div>
+                    <div class="form-group" id="deploymentDateGroup"><label for="dateOfDeployment">Date of Deployment</label><input type="date" id="dateOfDeployment"></div>
+                    <div class="form-group"><label for="punishments">Punishments</label><textarea id="punishments" rows="2" placeholder="Enter any punishments"></textarea></div>
+                    <div class="form-group"><label for="phoneNumber">Phone Number</label><input type="tel" id="phoneNumber"></div>
                 </div>
             </div>
             <div class="modal-body" style="border-top:2px solid #eee; margin-top:0;">
@@ -507,7 +531,7 @@
     </div>
 
     <!-- Toast -->
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- Scripts -->
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>

@@ -95,7 +95,7 @@ function showDepUnit(unitName, el) {
     depUnitStrength.innerHTML = `<h3>${unitName} - Strength Particulars</h3>`;
 
     // Build strength table
-    let html = '<table class="dep-consol-table" id="depUnitStrengthTable">';
+    let html = '<div class="table-scroll" role="region" aria-label="Deputation unit strength" tabindex="0"><table class="dep-consol-table" id="depUnitStrengthTable">';
     html += '<thead><tr><th>Rank</th><th>Sanctioned</th><th>Actual</th><th>Vacancies</th></tr></thead><tbody>';
 
     let totalSanc = 0, totalActual = 0, totalVac = 0;
@@ -134,7 +134,7 @@ function showDepUnit(unitName, el) {
         <td style="color:${totalVacStyle}">${totalVacText}</td>
     </tr>`;
 
-    html += '</tbody></table>';
+    html += '</tbody></table></div>';
 
     // Export and More Details buttons
     html += `<div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap;">
@@ -156,18 +156,20 @@ function showDepUnit(unitName, el) {
     personnelDetails.innerHTML = `
         <h4 style="color: var(--primary); margin-bottom: 10px;">Personnel Details</h4>
         <div class="search-box" style="margin-bottom: 15px;">
-            <input type="text" id="depSearchInput" class="search-input" placeholder="Search by name, genl.no, rank, or type..." oninput="filterDepPersonnel()">
+            <input type="text" id="depSearchInput" aria-label="Search deputation personnel" class="search-input" placeholder="Search by name, genl.no, rank, or type..." oninput="filterDepPersonnel()">
         </div>
         <div style="margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;">
             <button class="action-btn btn-primary" onclick="exportDepUnitPersonnel('${escapeQuotes(unitName)}')">Export CSV</button>
             <button class="action-btn btn-primary" onclick="exportDepUnitPersonnelPDF('${escapeQuotes(unitName)}')">Export PDF</button>
         </div>
+        <div class="table-scroll" role="region" aria-label="Deputation personnel records" tabindex="0">
         <table id="deputationTable" style="display:none;">
             <thead>
                 <tr><th>Sl.No</th><th>Name</th><th>Rank</th><th>Genl.No</th><th>Type</th><th>District</th><th>Status</th><th>Actions</th></tr>
             </thead>
             <tbody id="deputationTableBody"></tbody>
         </table>
+        </div>
         <div id="deputationEmpty" class="empty-state">No personnel in this unit.</div>
     `;
     depUnitStrength.appendChild(personnelDetails);

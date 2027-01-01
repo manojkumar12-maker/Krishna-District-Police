@@ -4,7 +4,7 @@
   "private": true,
   "description": "Krishna District Police records portal and the Presidential Order-2025 (G.O.Ms.No.129) module.",
   "scripts": {
-    "test": "node --test tests/po-engine.test.cjs tests/po-conformance.test.cjs tests/po-workflow.test.cjs",
+    "test": "node --test tests/po-engine.test.cjs tests/po-conformance.test.cjs tests/po-workflow.test.cjs tests/workspace-ui.test.cjs",
     "test:engine": "node --test tests/po-engine.test.cjs",
     "test:conformance": "node --test tests/po-conformance.test.cjs",
     "test:workflow": "node --test tests/po-workflow.test.cjs",
